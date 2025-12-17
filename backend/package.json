@@ -1,0 +1,36 @@
+{
+  "name": "xpoll-server",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev:local": "cp src/env/.env.local .env && bun run --hot src/index.ts",
+    "dev:development": "cp src/env/.env.development .env && bun run --hot src/index.ts",
+    "dev:prod": "cp src/env/.env.prod .env && bun run --hot src/index.ts",
+    "check": "bunx tsc --noEmit src/index.ts",
+    "execute:local": "cp src/env/.env.local .env && bun run --hot src/scripts/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/jsonwebtoken": "^9.0.7"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@hono/oauth-providers": "^0.7.1",
+    "@hono/prometheus": "^1.0.1",
+    "@hono/zod-validator": "^0.4.1",
+    "@types/cookie-session": "^2.0.49",
+    "axios": "^1.9.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-session": "^2.1.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.5.0",
+    "hono": "^4.6.5",
+    "hono-rate-limiter": "^0.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.7.2",
+    "zod": "^3.24.2",
+    "zod-validation-error": "^3.4.0"
+  }
+}

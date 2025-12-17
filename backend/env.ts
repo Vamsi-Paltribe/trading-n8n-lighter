@@ -1,0 +1,36 @@
+import { z, ZodError } from 'zod';
+
+export const ENVS = {
+  LOCAL: 'local',
+  DEVELOPMENT: 'development',
+  PRODUCTION: 'production',
+};
+export const zEnvEnum = z.enum([ENVS.LOCAL, ENVS.DEVELOPMENT, ENVS.PRODUCTION]);
+
+export type EnvEnumType = z.infer<typeof zEnvEnum>;
+const envVariables = z.object({
+  MONGO_URL: z.string().url(), // Validate it's a valid Mongo URI
+});
+
+declare global {
+  namespace NodeJS {
+    interface ProcessEnv extends z.infer<typeof envVariables> {}
+  }
+}
+
+export const parsedEnv = () => {
+  try {
+    envVariables.parse(process.env);
+    console.log(process.env);
+  } catch (e) {
+    const errors = (e as ZodError).errors.map((issue: any) => ({
+      field: issue.path.join('.'),
+      errorMessage: issue.message,
+    }));
+    console.log({
+      message: 'Invalid environment variables',
+      errors,
+    });
+    process.exit(1);
+  }
+};

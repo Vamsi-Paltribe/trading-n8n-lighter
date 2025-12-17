@@ -1,0 +1,177 @@
+{
+  "info": {
+    "_postman_id": "9c8c9c6d-3e4e-4a2f-9c8f-8e3c5f7e91aa",
+    "name": "trading-app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "workflowId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/health-check",
+          "host": ["{{baseUrl}}"],
+          "path": ["health-check"]
+        }
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"testpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/signup",
+              "host": ["{{baseUrl}}"],
+              "path": ["signup"]
+            }
+          }
+        },
+        {
+          "name": "Signin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"testpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/signin",
+              "host": ["{{baseUrl}}"],
+              "path": ["signin"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workflows",
+      "item": [
+        {
+          "name": "Create Workflow",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nodes\": [],\n  \"edges\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workflow",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflow"]
+            }
+          }
+        },
+        {
+          "name": "Update Workflow",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflowId\": \"{{workflowId}}\",\n  \"nodes\": [],\n  \"edges\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workflow",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflow"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/workflow/{{workflowId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflow", "{{workflowId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get All Workflows",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/workflows",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflows"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow Executions",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/workflow/executions/{{workflowId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflow", "executions", "{{workflowId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nodes",
+      "item": [
+        {
+          "name": "Get Node Definitions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/nodes",
+              "host": ["{{baseUrl}}"],
+              "path": ["nodes"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
